@@ -487,6 +487,10 @@
       font-weight: 950;
     }
 
+    .channel-card--official { grid-column: 1 / -1; }
+    .channel-actions { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
+    .channel-actions .btn { max-width: 100%; white-space: normal; text-align: center; }
+
     .yahoo { color: #f20b0b; }
     .naver { color: #00a845; }
 
@@ -991,6 +995,14 @@
       <div>
         <h2 class="block-title"><span data-ja>販売チャネル</span><span data-ko>판매 채널</span></h2>
         <div class="channels">
+          <article class="channel-card channel-card--official">
+            <h3><span data-ja>ChaFactory 公式オンラインストア</span><span data-ko>ChaFactory 공식 온라인 스토어</span></h3>
+            <p><span data-ja>大逆転プロダクションのチタン製バイクカスタムパーツを販売しています。商品一覧・価格・適合情報はこちらからご確認ください。</span><span data-ko data-ko-block>대역전 프로덕션의 티타늄 바이크 커스텀 부품을 판매합니다. 상품 목록·가격·호환 정보는 온라인 스토어에서 확인하실 수 있습니다.</span></p>
+            <div class="channel-actions">
+              <a class="btn btn-primary" href="https://8anfn1-ig.myshopify.com/" target="_blank" rel="noopener noreferrer"><span data-ja>オンラインストアで商品を見る</span><span data-ko>온라인 스토어 상품 보기</span> ↗</a>
+              <a class="text-link" href="https://www.instagram.com/chafactory.jp/" target="_blank" rel="noopener noreferrer"><span data-ja>Instagramで商品紹介を見る</span><span data-ko>인스타그램 상품 소개 보기</span> ↗</a>
+            </div>
+          </article>
           <article class="channel-card">
             <h3><span data-ja><span class="yahoo">Yahoo!</span>オークション</span><span data-ko><span class="yahoo">야후</span>옥션</span></h3>
             <p><span data-ja>韓国メーカー・ブランド商品を日本のお客様へ届けるために、継続して運営している販売チャネルです。</span><span data-ko data-ko-block>한국 제조사·브랜드 상품을 일본 고객에게 판매하기 위해 지속적으로 운영하고 있는 판매 채널입니다.</span></p>
