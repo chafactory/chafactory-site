@@ -834,6 +834,42 @@
       .support-grid { grid-template-columns: 1fr; }
       .support-card:last-child { grid-column: auto; }
     }
+  
+    /* Storefront previews */
+    #channels { grid-template-columns: minmax(0, 1fr); }
+    #channels .channel-card {
+      display: flex; flex-direction: column; min-width: 0; padding: 0;
+      overflow: hidden; text-decoration: none; color: var(--navy);
+      transition: box-shadow .18s ease, border-color .18s ease;
+    }
+    #channels .channel-card:hover { border-color: #a87435; box-shadow: 0 8px 24px rgba(11,35,63,.13); }
+    #channels .channel-card:focus-visible { outline: 3px solid #946124; outline-offset: 3px; }
+    #channels .channel-card--official { display: grid; grid-template-columns: 1.05fr 1fr; }
+    .channel-body { padding: 20px 22px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+    .channel-body h3 { overflow-wrap: anywhere; }
+    .channel-kicker { font-size: 11px; font-weight: 850; letter-spacing: .12em; color: #665137; margin-bottom: 9px; }
+    .channel-enter { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; font-weight: 900; }
+    .channel-enter--official { padding: 5px 14px; border-radius: 7px; color: #fff; background: #142b48; }
+    .channel-preview { min-height: 112px; padding: 16px 20px; display: flex; align-items: center; justify-content: center; }
+    .channel-preview--shop { background: #eff1f3; padding: 14px; min-height: 205px; }
+    .channel-preview--shop img { width: 100%; max-height: 240px; display: block; object-fit: contain; border-radius: 8px; }
+    .channel-preview--auction { background: #fff1f0; color: #9d2634; }
+    .channel-preview--naver { background: #edf8ef; color: #12663e; }
+    .channel-preview-ui { width: 100%; max-width: 255px; display: grid; grid-template-columns: 44px 1fr; gap: 11px; align-items: center; padding: 12px; border: 1px solid currentColor; border-radius: 10px; background: #fff; }
+    .channel-preview-icon { width: 40px; height: 40px; border-radius: 8px; background: #f2f4f6; display: grid; place-items: center; }
+    .channel-preview-icon svg { width: 24px; height: 24px; }
+    .channel-preview-rows { display: grid; gap: 5px; }
+    .channel-preview-rows strong { font-size: 14px; }
+    .channel-preview-rows i { height: 3px; width: 70%; border-radius: 9px; background: currentColor; opacity: .22; }
+    .channel-preview-rows i:last-child { width: 49%; }
+    .channel-social { margin: 12px 0 0; }
+    .channel-social a { display: inline-flex; min-height: 44px; align-items: center; }
+    @media (max-width: 640px) {
+      #channels .channels, #channels .channel-card--official { grid-template-columns: 1fr; }
+      .channel-preview--shop { min-height: 145px; }
+      .channel-preview--shop img { max-height: 185px; }
+      .channel-body { padding: 16px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -986,26 +1022,47 @@
       <div>
         <h2 class="block-title"><span data-ja>販売チャネル</span><span data-ko>판매 채널</span></h2>
         <div class="channels">
-          <article class="channel-card channel-card--official">
-            <h3><span data-ja>ChaFactory 公式オンラインストア</span><span data-ko>ChaFactory 공식 온라인 스토어</span></h3>
-            <p><span data-ja>大逆転プロダクションのチタン製バイクカスタムパーツを販売しています。商品一覧・価格・適合情報はこちらからご確認ください。</span><span data-ko data-ko-block>대역전 프로덕션의 티타늄 바이크 커스텀 부품을 판매합니다. 상품 목록·가격·호환 정보는 온라인 스토어에서 확인하실 수 있습니다.</span></p>
-            <div class="channel-actions">
-              <a class="btn btn-primary" href="https://8anfn1-ig.myshopify.com/" target="_blank" rel="noopener noreferrer"><span data-ja>オンラインストアで商品を見る</span><span data-ko>온라인 스토어 상품 보기</span> ↗</a>
-              <a class="text-link" href="https://www.instagram.com/chafactory.jp/" target="_blank" rel="noopener noreferrer"><span data-ja>Instagramで商品紹介を見る</span><span data-ko>인스타그램 상품 소개 보기</span> ↗</a>
+          <a class="channel-card channel-card--official" href="https://chafactory.net/">
+            <div class="channel-preview channel-preview--shop">
+              <img src="https://cdn.shopify.com/s/files/1/0899/3452/8546/files/big5-75-a-1-01-20261124.jpg?v=1795450463" alt="" loading="lazy" decoding="async">
             </div>
-          </article>
-          <article class="channel-card">
-            <h3><span data-ja><span class="yahoo">Yahoo!</span>オークション</span><span data-ko><span class="yahoo">야후</span>옥션</span></h3>
-            <p><span data-ja>韓国メーカー・ブランド商品を日本のお客様へ届けるために、継続して運営している販売チャネルです。</span><span data-ko data-ko-block>한국 제조사·브랜드 상품을 일본 고객에게 판매하기 위해 지속적으로 운영하고 있는 판매 채널입니다.</span></p>
-            <a class="text-link" href="https://auctions.yahoo.co.jp/seller/FCZBC1y2cChEi4oC3KuRnx23xV3Ff?user_type=c" target="_blank" rel="noopener noreferrer"><span data-ja>ページを見る</span><span data-ko>채널 보기</span> ↗</a>
-          </article>
-
-          <article class="channel-card">
-            <h3><span data-ja><span class="naver">Naver Smart Store</span></span><span data-ko><span class="naver">네이버 스마트스토어</span></span></h3>
-            <p><span data-ja>日本商品を韓国のお客様へ紹介・販売するために運営しているオンラインストアです。</span><span data-ko data-ko-block>일본 상품을 한국 고객에게 소개·판매하기 위해 운영하고 있는 온라인 스토어입니다.</span></p>
-            <a class="text-link" href="https://smartstore.naver.com/chafactory-jp" target="_blank" rel="noopener noreferrer"><span data-ja>ショップを見る</span><span data-ko>채널 보기</span> ↗</a>
-          </article>
+            <div class="channel-body">
+              <span class="channel-kicker">CHAFACTORY ONLINE STORE</span>
+              <h3><span data-ja>公式オンラインストア</span><span data-ko>공식 온라인 스토어</span></h3>
+              <p><span data-ja>大逆転プロダクションのチタン製バイクパーツ。商品一覧・価格・適合情報をご覧いただけます。</span><span data-ko data-ko-block>대역전 프로덕션의 티타늄 바이크 부품을 만나보세요. 상품 목록·가격·호환 정보를 확인할 수 있습니다.</span></p>
+              <span class="channel-enter channel-enter--official"><span data-ja>商品を見る</span><span data-ko>상품 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="channel-card" href="https://auctions.yahoo.co.jp/seller/FCZBC1y2cChEi4oC3KuRnx23xV3Ff?user_type=c">
+            <div class="channel-preview channel-preview--auction" aria-hidden="true">
+              <div class="channel-preview-ui">
+                <span class="channel-preview-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l7 7m-5-9 7 7-4 4-7-7zm3 10-7 7m8 1h7"/></svg></span>
+                <span class="channel-preview-rows"><strong>Yahoo! Auctions</strong><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="channel-body">
+              <span class="channel-kicker"><span data-ja>日本向け</span><span data-ko>일본 판매</span></span>
+              <h3><span data-ja>Yahoo!オークション</span><span data-ko>야후옥션</span></h3>
+              <p><span data-ja>バイク用パーツの出品一覧をご覧いただけます。</span><span data-ko data-ko-block>현재 출품 중인 바이크 부품을 볼 수 있습니다.</span></p>
+              <span class="channel-enter"><span data-ja>出品一覧を見る</span><span data-ko>출품 상품 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="channel-card" href="https://smartstore.naver.com/chafactory-jp">
+            <div class="channel-preview channel-preview--naver" aria-hidden="true">
+              <div class="channel-preview-ui">
+                <span class="channel-preview-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4L5 8zm4 2V6a3 3 0 0 1 6 0v4"/></svg></span>
+                <span class="channel-preview-rows"><strong>Naver Smart Store</strong><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="channel-body">
+              <span class="channel-kicker"><span data-ja>韓国向け</span><span data-ko>한국 판매</span></span>
+              <h3><span data-ja>Naver Smart Store</span><span data-ko>네이버 스마트스토어</span></h3>
+              <p><span data-ja>韓国のお客様に日本の商品をお届けします。</span><span data-ko data-ko-block>한국 고객을 위한 일본 상품 스토어입니다.</span></p>
+              <span class="channel-enter"><span data-ja>ショップを見る</span><span data-ko>스토어 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
         </div>
+        <p class="channel-social"><a class="text-link" href="https://www.instagram.com/chafactory.jp/" target="_blank" rel="noopener noreferrer"><span data-ja>Instagramで商品紹介を見る</span><span data-ko>인스타그램 상품 소개 보기</span><span aria-hidden="true"> ↗</span></a></p>
       </div>
 
       <aside class="company-card operation-card">
