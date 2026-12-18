@@ -312,10 +312,14 @@ html[lang=ko] .market-order-list{display:flex;flex-direction:column;gap:.3em}
 html[lang=ko] .market-order-list li{margin:0}
 html[lang=ko] .market-order-list li:nth-child(2){order:-1}
 .info{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.basic{margin:1.5em 0 1em}
+#company{--body:clamp(14px,1vw,17.5px)}
+#company .section-title{font-size:clamp(21px,2vw,36px)}
+#company .fold summary{padding-block:.84em;min-height:48px}
+#company .basic{margin:1.1em 0 .75em}
+#company .details dt{font-size:max(14px,.93em)}
 .basic h3{font-size:var(--body);color:#486260;font-weight:500}
-.basic .details{font-size:var(--body);margin-top:.3em;overflow-wrap:anywhere;line-height:1.8}
-.basic .details>div{padding:.62em 0;grid-template-columns:34% minmax(0,1fr);gap:.7em}
+.basic .details{font-size:var(--body);margin-top:.3em;overflow-wrap:anywhere;line-height:1.7}
+.basic .details>div{padding:.5em 0;grid-template-columns:34% minmax(0,1fr);gap:.7em}
 .contact p{font-size:clamp(16px,1.2vw,21px)}
 .contact .response{font-size:var(--body);margin:1.6em 0 1.25em}
 .contact-options{font-size:var(--body)}
@@ -344,6 +348,7 @@ footer small{letter-spacing:.025em}
  .language button{padding-inline:3px}
  .channel-info{width:100%;max-width:490px}
  .fold summary{padding-block:1.2em}
+ #company .fold summary{padding-block:.96em}
  .about h2.section-title,html[lang=ko] .about h2.section-title{font-size:clamp(19px,6.35vw,35px)}
  .channels,.support-grid,.info-grid,.info,#flow .expanded{grid-template-columns:1fr}
  .channel-card{display:grid;grid-template-columns:26% minmax(0,1fr);gap:1em;align-items:start}
