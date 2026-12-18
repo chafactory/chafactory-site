@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChaFactory | 한일 무역 · 온라인 판매</title>
+<meta name="description" content="후쿠오카의 ChaFactory는 한국 업체의 일본 판매와 현지 고객 응대를 맡고, 일본에서 매입한 상품을 네이버 스마트스토어를 통해 한국 소비자에게 직접 판매합니다.">
+<meta name="theme-color" content="#0d2239">
+<link rel="canonical" href="https://www.chafactory.jp/ko/">
+<link rel="alternate" hreflang="ko" href="https://www.chafactory.jp/ko/">
+<link rel="alternate" hreflang="ja" href="https://www.chafactory.jp/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.chafactory.jp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChaFactory">
+<meta property="og:title" content="ChaFactory | 한일 무역 · 온라인 판매">
+<meta property="og:description" content="후쿠오카의 ChaFactory는 한국 업체의 일본 판매와 현지 고객 응대를 맡고, 일본에서 매입한 상품을 네이버 스마트스토어를 통해 한국 소비자에게 직접 판매합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://www.chafactory.jp/ko/">
+<meta property="og:image" content="https://www.chafactory.jp/assets/navy/sea-air-6754935040.webp">
+<meta property="og:image:width" content="2060">
+<meta property="og:image:height" content="763">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/chafactory-logo.png" type="image/png">
+<script>(function () {
+  'use strict';
+  const url = new URL(location.href);
+  const route = url.pathname.match(/^\/(ko|ja)(?:\/(?:index\.html)?)?$/);
+  const requested = url.searchParams.get('lang');
+  const valid = v => v === 'ja' || v === 'ko';
+  let saved;
+  try { saved = localStorage.getItem('chafactory-lang'); } catch {}
+  const browser = /^ko(?:-|$)/i.test(navigator.language || '') ? 'ko' : 'ja';
+  const lang = valid(requested) ? requested : route ? route[1] : valid(saved) ? saved : browser;
+  if (valid(requested)) {
+    try { localStorage.setItem('chafactory-lang', lang); } catch {}
+  }
+  if (lang !== document.documentElement.lang || valid(requested)) {
+    url.pathname = '/' + lang + '/';
+    url.searchParams.delete('lang');
+    if ((lang === 'ja' && url.hash === '#sales') || (lang === 'ko' && url.hash === '#support')) url.hash = 'business';
+    if (url.href !== location.href) {
+      document.documentElement.style.visibility = 'hidden';
+      setTimeout(() => { document.documentElement.style.visibility = ''; }, 2400);
+      location.replace(url.href);
+    }
+  }
+})();
+</script>
+<link rel="preload" href="/assets/navy/sea-air-6754935040.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/navy/site-7b76e5ce70.css">
+<script src="/assets/navy/navigation-6d3c517643.js" defer></script>
+</head>
+<body id="top"><header><div class="mast">
+<a class="brand" href="#top"><img width="472" height="218" src="/assets/chafactory-logo.png" alt="ChaFactory"></a>
+<nav class="links"><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#about">협업 사례</a><a data-ko class="" href="#channels">판매처</a></nav>
+<div class="end"><div class="language"><a data-lang="ko" lang="ko" hreflang="ko" href="/ko/" aria-label="한국어" aria-current="page">KR</a><span aria-hidden="true">/</span><a data-lang="ja" lang="ja" hreflang="ja" href="/ja/" aria-label="日本語">JP</a></div><a data-ko class="contact-link" href="#partnership">제휴 문의</a></div>
+<button type="button" class="hamburger" aria-label="메뉴" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
+</div><nav class="drawer" id="mobile-nav" hidden><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#about">협업 사례</a><a data-ko class="" href="#channels">판매처</a><a data-ko class="" href="#partnership">제휴 문의</a></nav></header>
+<main>
+<section class="ocean"><img src="/assets/navy/sea-air-6754935040.webp" alt="바다를 항해하는 컨테이너선과 하늘을 나는 항공기" fetchpriority="high" width="2060" height="763">
+<div class="ocean-copy"><div class="jk">KOREA <svg viewBox="0 0 38 19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h35l-5-5M37 13H2l5 5"></path></svg> JAPAN <span class="region">한일 무역</span></div>
+<h1><span data-ko>한국 상품을 일본으로.<br>일본 상품을 한국으로.</span></h1>
+<p><span data-ko>한국 업체의 일본 판매와 현지 고객 응대를 맡습니다. <br>일본에서 매입한 상품은 한국 소비자에게 직접 판매합니다.</span></p>
+<div class="actions" data-ko><a class="primary" href="#partnership">일본 판매 제휴 문의<svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h22m-7-7 7 7-7 7"></path></svg></a><a class="secondary" href="#channels">판매처 보기<svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h22m-7-7 7 7-7 7"></path></svg></a></div>
+
+</div></section>
+<section id="business" class="trade"><div class="trade-pair" data-ko><article><div class="trade-route" lang="en">KOREA<svg viewBox="0 0 88 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h86l-7-6M86 7l-7 6"></path></svg>JAPAN</div><h2>한국 업체의 일본 판매 운영</h2><p>재고는 한국에 두고, 일본 판매는 ChaFactory와 함께합니다. 상품에 맞는 판매처를 선정하고 일본어 상품 등록부터 주문 관리, 구매 문의와 교환·반품 대응까지 맡습니다.</p><a href="mailto:cha7502@gmail.com?subject=%EC%9D%BC%EB%B3%B8%20%ED%8C%90%EB%A7%A4%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%ED%9A%8C%EC%82%AC%EB%AA%85%20%EB%98%90%EB%8A%94%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%E3%80%80%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%EB%AA%85%E3%80%80%0D%0A%EC%97%B0%EB%9D%BD%EC%B2%98%E3%80%80%0D%0A%ED%95%9C%EA%B5%AD%20%EC%83%81%ED%92%88%20%EB%A7%81%ED%81%AC%E3%80%80%0D%0A%ED%95%9C%EA%B5%AD%20%EC%9E%AC%EA%B3%A0%20%EB%B0%8F%20%EC%B6%9C%EA%B3%A0%20%EB%B0%A9%EC%8B%9D%E3%80%80%0D%0A%0D%0A%EC%9D%BC%EB%B3%B8%20%ED%8C%90%EB%A7%A4%20%EA%B4%80%EB%A0%A8%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9">일본 판매 제휴 문의<svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h22m-7-7 7 7-7 7"></path></svg></a></article><article><div class="trade-route" lang="en">JAPAN<svg viewBox="0 0 88 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h86l-7-6M86 7l-7 6"></path></svg>KOREA</div><h2>일본 상품의 한국 직접 판매</h2><p>일본에서 직접 고르고 매입한 상품을 ChaFactory의 네이버 스마트스토어에서 한국 소비자에게 판매합니다. 후쿠오카에서 검품하고 포장해 발송하며 한국어로 응대합니다.</p><a href="mailto:cha7502@gmail.com?subject=%EC%9D%BC%EB%B3%B8%20%EC%83%81%ED%92%88%EC%9D%98%20%ED%95%9C%EA%B5%AD%20%ED%8C%90%EB%A7%A4%20%EC%A0%9C%EC%95%88&amp;body=%ED%9A%8C%EC%82%AC%EB%AA%85%20%EB%98%90%EB%8A%94%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%E3%80%80%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%EB%AA%85%E3%80%80%0D%0A%EC%97%B0%EB%9D%BD%EC%B2%98%E3%80%80%0D%0A%EC%9D%BC%EB%B3%B8%20%EC%83%81%ED%92%88%20%EB%A7%81%ED%81%AC%E3%80%80%0D%0A%EC%83%81%ED%92%88%20%EC%86%8C%EA%B0%9C%E3%80%80%0D%0A%0D%0A%ED%95%9C%EA%B5%AD%20%ED%8C%90%EB%A7%A4%20%EC%A0%9C%EC%95%88%20%EB%82%B4%EC%9A%A9">일본 상품 공급 문의<svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h22m-7-7 7 7-7 7"></path></svg></a></article></div></section>
+<section id="channels" class="stores"><div class="band"><h2 class="band-title">Stores<small><span data-ko>판매처</span></small></h2>
+<a class="shop" href="https://chafactory.net/" target="_blank" rel="noopener noreferrer"><img width="472" height="218" src="/assets/chafactory-logo.png" alt="ChaFactory"><span class="copy"><span class="market"><span data-ko>한국 상품 · 일본 판매</span></span><strong><span data-ko>공식 온라인 스토어</span></strong></span><svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21L21 3M4 3h17v17"></path></svg></a>
+<a class="shop" href="https://auctions.yahoo.co.jp/seller/FCZBC1y2cChEi4oC3KuRnx23xV3Ff?user_type=c" target="_blank" rel="noopener noreferrer"><img width="180" height="180" class="yahoo" src="/assets/harbors/yahoo.png" alt=""><span class="copy"><span class="market"><span data-ko>한국 상품 · 일본 판매</span></span><strong><span data-ko>야후옥션</span></strong></span><svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21L21 3M4 3h17v17"></path></svg></a>
+<a class="shop" href="https://smartstore.naver.com/chafactory-jp" target="_blank" rel="noopener noreferrer"><img width="200" height="200" class="naver" src="/assets/harbors/naver.png" alt=""><span class="copy"><span class="market"><span data-ko>일본 상품 · 한국 직접 판매</span></span><strong><span data-ko>네이버 스마트스토어</span></strong></span><svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21L21 3M4 3h17v17"></path></svg></a></div>
+<div class="shop-social"><a href="https://www.instagram.com/chafactory.jp/" target="_blank" rel="noopener noreferrer">
+<svg class="ig-icon" aria-hidden="true" viewBox="0 0 32 32"><defs><linearGradient id="ig-base" x1="0" y1="1" x2=".72" y2="0"><stop stop-color="#ffc74a"></stop><stop offset=".33" stop-color="#ff5129"></stop><stop offset=".64" stop-color="#e50070"></stop><stop offset="1" stop-color="#6e38d6"></stop></linearGradient><radialGradient id="ig-glow" cx=".21" cy="1.02" r=".7"><stop stop-color="#ffdd6b"></stop><stop offset=".3" stop-color="#fe983b"></stop><stop offset=".85" stop-color="#fb275c" stop-opacity="0"></stop></radialGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#ig-base)"></rect><rect width="32" height="32" rx="8" fill="url(#ig-glow)"></rect><g fill="none" stroke="#fff" stroke-width="1.95"><rect x="5.7" y="5.7" width="20.6" height="20.6" rx="6"></rect><circle cx="16" cy="16" r="5"></circle></g><circle cx="22.45" cy="9.6" r="1.32" fill="#fff"></circle></svg>
+<strong>Instagram</strong><span>@chafactory.jp</span><svg class="ig-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M1 15 14 2M2 2h12v12"></path></svg></a></div>
+</section>
+<section id="about" class="about"><div class="wrap about-grid">
+<figure><img src="/assets/navy/packing-10bda7d40f.webp" width="1448" height="1086" alt="판매 상품을 포장하는 모습" loading="lazy" decoding="async"></figure>
+<div><div class="kicker"><span data-ko>협업 사례　/　대역전 프로덕션</span></div>
+<h2 class="section-title"><span data-ko>일본에서 온 질문에 답하는 일.</span></h2>
+<p class="paragraph"><span data-ko>야후옥션에서 “제 모델에도 맞나요?”라는 질문이 오면, ChaFactory는 모델명과 연식을 확인합니다. 필요한 경우 한국 협력사와 규격을 대조한 뒤 일본어로 답합니다.</span></p>
+<p class="paragraph"><span data-ko>구매 후 교환이 필요할 때도 ChaFactory가 구매자와 소통하고, 한국 파트너와 교환 수량과 재발송 일정을 조율합니다.</span></p>
+</div></div></section>
+<section class="guide" id="sales" data-ko><div class="kicker">일본 판매 운영</div><h2 class="section-title">한국에서 출고하고, 일본에서 응대합니다.</h2><div class="steps"><article><div class="step-top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M20 20l9 9"></path></svg><small>01</small></div><h3>판매 채널 선정</h3><p>일본 내 수요와 판매 가격을 살펴 상품에 맞는 플랫폼과 판매 조건을 함께 정합니다.</p></article><article><div class="step-top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h26v24H3z M3 10h26 M7 7h.2m3 0h.2M8 15h16M8 19h16M8 23h9"></path></svg><small>02</small></div><h3>상품 등록과 판매</h3><p>일본 구매자가 궁금해할 규격과 사용법을 일본어로 정리해 상품을 등록하고 판매합니다.</p></article><article><div class="step-top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 23V6h17v17H10M20 11h6l4 6v6h-3m-6 0h-1 M23 11v6h7M10 24a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M27 24a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg><small>03</small></div><h3>주문과 출고 관리</h3><p>주문을 한국 파트너에게 전달하고 출고 일정을 조율해 구매자에게 배송 상황을 안내합니다.</p></article><article><div class="step-top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 23H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H15l-7 6Z M10 13h.3M16 13h.3M22 13h.3"></path></svg><small>04</small></div><h3>고객 응대와 개선</h3><p>일본어 문의와 교환·반품 요청에 대응하고, 자주 받는 질문을 모아 상품 설명에 반영합니다.</p></article></div></section>
+
+<section id="partnership" class="business">
+<div><div class="kicker"><span data-ko>일본 판매 제휴 문의</span></div><h2 class="section-title"><span data-ko>상품 링크 하나로 시작하세요.</span></h2>
+<p><span data-ko>제품 소개서나 판매 페이지 주소를 회사명, 담당자 연락처와 함께 보내주세요. 상품에 맞는 일본 판매처와 한국에서의 출고 방식을 함께 검토합니다.</span></p></div>
+<a data-ko class="inquiry" href="mailto:cha7502@gmail.com?subject=%EC%9D%BC%EB%B3%B8%20%ED%8C%90%EB%A7%A4%20%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98&amp;body=%ED%9A%8C%EC%82%AC%EB%AA%85%20%EB%98%90%EB%8A%94%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%E3%80%80%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%EB%AA%85%E3%80%80%0D%0A%EC%97%B0%EB%9D%BD%EC%B2%98%E3%80%80%0D%0A%ED%95%9C%EA%B5%AD%20%EC%83%81%ED%92%88%20%EB%A7%81%ED%81%AC%E3%80%80%0D%0A%ED%95%9C%EA%B5%AD%20%EC%9E%AC%EA%B3%A0%20%EB%B0%8F%20%EC%B6%9C%EA%B3%A0%20%EB%B0%A9%EC%8B%9D%E3%80%80%0D%0A%0D%0A%EC%9D%BC%EB%B3%B8%20%ED%8C%90%EB%A7%A4%20%EA%B4%80%EB%A0%A8%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9">제휴 문의하기<svg viewBox="0 0 24 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h22m-7-7 7 7-7 7"></path></svg></a>
+
+</section>
+<div class="wrap info"><section id="company"><h2 class="section-title"><span data-ko>회사 개요</span></h2>
+<dl><div class="line"><dt><span data-ko>사업자명</span></dt><dd>ChaFactory</dd></div><div class="line"><dt><span data-ko>소재지</span></dt><dd><span data-ko>일본 후쿠오카현 가스야마치</span></dd></div></dl>
+<details class="fold"><summary><span data-ko>자세히 보기</span></summary><div class="expanded"><div class="basic"><h3><span data-ko>기본 정보</span></h3>
+          <dl class="details">
+            <div><dt><span data-ko>사업자명</span></dt><dd>ChaFactory</dd></div>
+            <div><dt><span data-ko>대표자</span></dt><dd><span data-ko>차성도</span></dd></div>
+            <div><dt><span data-ko>소재지</span></dt><dd><span data-ko>Japan<br>811-2304<br>Fukuoka prefecture Kasuya-gun Kasuya-machi Nakabaru, 2-16-27<br>Mezon Ajure 2-101</span></dd></div>
+            <div><dt><span data-ko>이메일</span></dt><dd><a href="mailto:cha7502@gmail.com">cha7502@gmail.com</a></dd></div>
+            <div><dt><span data-ko>라인 / 카카오톡</span></dt><dd>chafactory</dd></div>
+          </dl>
+        </div>
+<details class="fold"><summary><span data-ko>사업 내용</span></summary>
+<div class="expanded"><ul class="business-list market-order-list">
+            <li><span data-ko>한국 제조사·브랜드 상품의 일본 판매 운영</span></li>
+            <li><span data-ko>일본 상품의 한국 판매 운영</span></li>
+            <li><span data-ko>온라인 판매 채널 운영</span></li>
+            <li><span data-ko>상품 정보 정리</span></li>
+            <li><span data-ko>검품·재포장</span></li>
+            <li><span data-ko>일본 국내 재고 관리·발송 준비</span></li>
+            <li><span data-ko>문의 대응</span></li>
+          </ul></div></details>
+
+<details class="fold"><summary><span data-ko>취급·대응 범위</span></summary>
+<div class="expanded"><p><span data-ko data-ko-block>생활잡화, 뷰티·생활용품, 제조사·브랜드 상품의 판매 운영 등 상품별 특징과 판매 채널에 맞춰 대응하고 있습니다.</span></p>
+          <ul class="business-list">
+            <li><span data-ko>상품 설명 정리와 자연스러운 번역</span></li>
+            <li><span data-ko>한국·일본 각 시장에 맞춘 판매 준비</span></li>
+            <li><span data-ko>소량 단위 판매 운영 확인</span></li>
+          </ul></div></details>
+<div class="service-archive"><details class="fold" id="channel-info"><summary><span data-ko>판매 채널 상세</span></summary>
+<div class="expanded"><div class="channels">
+          <a class="channel-card channel-card--official" href="https://chafactory.net/">
+            
+            <div class="channel-body">
+              <span class="channel-kicker">CHAFACTORY ONLINE STORE</span>
+              <h3><span data-ko>공식 온라인 스토어</span></h3>
+              <p><span data-ko data-ko-block>대역전 프로덕션의 티타늄 바이크 부품을 만나보세요. 상품 목록·가격·호환 정보를 확인할 수 있습니다.</span></p>
+              <span class="channel-enter channel-enter--official"><span data-ko>상품 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="channel-card" href="https://auctions.yahoo.co.jp/seller/FCZBC1y2cChEi4oC3KuRnx23xV3Ff?user_type=c">
+            
+            <div class="channel-body">
+              <span class="channel-kicker"><span data-ko>일본 판매</span></span>
+              <h3><span data-ko>야후옥션</span></h3>
+              <p><span data-ko data-ko-block>현재 출품 중인 바이크 부품을 볼 수 있습니다.</span></p>
+              <span class="channel-enter"><span data-ko>출품 상품 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+          <a class="channel-card" href="https://smartstore.naver.com/chafactory-jp">
+            
+            <div class="channel-body">
+              <span class="channel-kicker"><span data-ko>한국 판매</span></span>
+              <h3><span data-ko>네이버 스마트스토어</span></h3>
+              <p><span data-ko data-ko-block>한국 고객을 위한 일본 상품 스토어입니다.</span></p>
+              <span class="channel-enter"><span data-ko>스토어 보기</span><span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+<aside class="company-card operation-card">
+        <h3>
+          
+          <span data-ko>야후옥션 운영 경험</span>
+        </h3>
+        <p><span data-ko data-ko-block>ChaFactory는 야후옥션을 통해 한국 제조사·브랜드 상품의 일본 판매를 지속적으로 운영하고 있습니다.</span></p>
+        <p><span data-ko data-ko-block>상품 등록, 구매자 대응, 발송 안내, 문의 대응 등 실제 EC 운영을 통해 일본 시장에 맞는 판매 체계를 정리하고 있습니다.</span></p>
+      </aside></div></details>
+<details class="fold" id="services"><summary><span data-ko>ChaFactory 주요 업무</span></summary>
+<div class="expanded"><div class="support-grid">
+        <article class="support-card">
+          
+          <h3><span data-ko>한국 상품의 일본 판매 운영</span></h3>
+          <p><span data-ko data-ko-block>한국 제조사·브랜드 상품의 특징을 일본 고객에게 알기 쉽게 전달합니다.</span></p>
+        </article>
+
+        <article class="support-card">
+          
+          <h3><span data-ko>일본 상품의 한국 판매 운영</span></h3>
+          <p><span data-ko data-ko-block>일본 상품 정보를 한국 고객에게 전달되기 쉬운 형태로 정리하고 판매 운영을 진행합니다.</span></p>
+        </article>
+
+        <article class="support-card">
+          
+          <h3><span data-ko>온라인 판매 채널 운영</span></h3>
+          <p><span data-ko data-ko-block>야후옥션, 네이버 스마트스토어 등 각 채널에 맞게 판매 페이지를 정리합니다.</span></p>
+        </article>
+
+        <article class="support-card">
+          
+          <h3><span data-ko>상품 정보 정리·번역</span></h3>
+          <p><span data-ko data-ko-block>판매 페이지에 필요한 정보를 한국어·일본어로 자연스럽게 정리합니다.</span></p>
+        </article>
+
+        <article class="support-card">
+          
+          <h3><span data-ko>검품·재포장</span></h3>
+          <p><span data-ko data-ko-block>입고 후 상태 확인과 필요한 경우 재포장을 통해 판매 전 품질을 확인합니다.</span></p>
+        </article>
+
+        <article class="support-card">
+          
+          <h3><span data-ko>일본 국내 재고 관리·발송 준비</span></h3>
+          <p><span data-ko data-ko-block>상품 보관과 재고 관리, 발송 준비를 진행합니다.</span></p>
+        </article>
+      </div></div></details>
+
+<details class="fold" id="flow"><summary><span data-ko>판매 운영 흐름</span></summary>
+<div class="expanded"><div class="flow-grid">
+        <article class="flow-card">
+          <span class="flow-number">1</span>
+          <h3><span data-ko>상품 정보 확인</span></h3>
+          <p><span data-ko data-ko-block>상품 사양, 판매 조건, 주의사항을 확인하고 판매 전에 필요한 정보를 정리합니다.</span></p>
+        </article>
+        <article class="flow-card">
+          <span class="flow-number">2</span>
+          <h3><span data-ko>판매 페이지 정리</span></h3>
+          <p><span data-ko data-ko-block>한국어·일본어 표현을 각 시장 고객에게 전달되기 쉬운 형태로 정리합니다.</span></p>
+        </article>
+        <article class="flow-card">
+          <span class="flow-number">3</span>
+          <h3><span data-ko>검품·재포장</span></h3>
+          <p><span data-ko data-ko-block>입고 후 상태를 확인하고 필요한 경우 판매에 적합한 상태로 정리합니다.</span></p>
+        </article>
+        <article class="flow-card">
+          <span class="flow-number">4</span>
+          <h3><span data-ko>채널 운영</span></h3>
+          <p><span data-ko data-ko-block>야후옥션, 네이버 스마트스토어 등 각 채널에 맞춰 등록과 운영을 진행합니다.</span></p>
+        </article>
+        <article class="flow-card">
+          <span class="flow-number">5</span>
+          <h3><span data-ko>안내·대응</span></h3>
+          <p><span data-ko data-ko-block>발송 안내, 구매자 대응, 문의 대응까지 판매 후 흐름도 정성스럽게 진행합니다.</span></p>
+        </article>
+      </div></div></details>
+
+<details class="fold" id="preparation"><summary><span data-ko>판매 운영 현황</span></summary>
+<div class="expanded"><div class="info-grid">
+        <div class="info-card">
+          <h3><span data-ko>기존 EC 운영</span></h3>
+          <p><span data-ko data-ko-block>ChaFactory는 야후옥션과 네이버 스마트스토어를 통해 한국과 일본을 연결하는 EC 판매 운영을 지속하고 있습니다.</span></p>
+          <ul class="business-list">
+            <li><span data-ko>상품 등록, 구매자 대응, 발송 안내, 문의 대응</span></li>
+            <li><span data-ko>한국 상품과 일본 상품의 판매 운영</span></li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3><span data-ko>일본 상품의 한국 직접 판매</span></h3>
+          <p><span data-ko data-ko-block>일본에서 매입한 상품을 네이버 스마트스토어에서 한국 소비자에게 직접 판매합니다. 이륜차 관련 상품을 비롯해 제품별 사양과 호환 정보를 한국어로 안내하며, 일본 제조사와 도매업체의 상품 제안도 받습니다.</span></p>
+          <ul class="business-list">
+            <li><span data-ko>상품 사양, 적합 정보, 주의사항 정리</span></li>
+            <li><span data-ko>한국 판매 페이지 제작</span></li>
+          </ul>
+        </div>
+      </div></div></details>
+</div></div></details></section>
+<section id="contact" class="contact"><h2 class="section-title"><span data-ko>문의하기</span></h2>
+<p><span data-ko>상품과 주문에 관한 문의는 한국어와 일본어로 받습니다.</span></p>
+<div class="reach"><a href="mailto:cha7502@gmail.com">cha7502@gmail.com ↗</a><span>KakaoTalk / LINE　<strong>chafactory</strong></span></div>
+<p class="response"><span data-ko>내용 확인 후 보통 1~2영업일 이내 답변을 기준으로 합니다.</span></p></section></div>
+<div class="wrap notices">
+<details class="fold" id="legal"><summary><span data-ko>특정상거래법에 따른 표기</span></summary>
+<div class="expanded"><div class="legal-card">
+        <dl class="legal-list">
+          <div><dt><span data-ko>판매사업자</span></dt><dd><span data-ko>ChaFactory</span></dd></div>
+          <div><dt><span data-ko>운영책임자</span></dt><dd><span data-ko>차성도</span></dd></div>
+          <div><dt><span data-ko>소재지</span></dt><dd><span data-ko>Japan<br>811-2304<br>Fukuoka prefecture Kasuya-gun Kasuya-machi Nakabaru, 2-16-27<br>Mezon Ajure 2-101</span></dd></div>
+          <div><dt><span data-ko>이메일 주소</span></dt><dd><a href="mailto:cha7502@gmail.com">cha7502@gmail.com</a></dd></div>
+          <div><dt><span data-ko>판매가격</span></dt><dd><span data-ko>각 판매 페이지 기준</span></dd></div>
+          <div><dt><span data-ko>상품대금 외 필요 요금</span></dt><dd><span data-ko>배송비, 결제수수료 등 판매 채널에서 정하는 비용</span></dd></div>
+          <div><dt><span data-ko>결제 방법</span></dt><dd><span data-ko>각 판매 채널의 결제 방식에 따름</span></dd></div>
+          <div><dt><span data-ko>상품 인도 시기</span></dt><dd><span data-ko>각 판매 페이지의 발송 기준에 따름</span></dd></div>
+          <div><dt><span data-ko>반품·교환</span></dt><dd><span data-ko>초기 불량 또는 오배송을 제외하고 고객 사정에 의한 반품·교환은 원칙적으로 불가</span></dd></div>
+          <div><dt><span data-ko>문의</span></dt><dd><span data-ko>이메일, 카카오톡, 라인</span></dd></div>
+        </dl>
+      </div></div></details>
+
+<details class="fold" id="privacy"><summary><span data-ko>개인정보 처리방침</span></summary>
+<div class="expanded"><div class="legal-card">
+        <dl class="legal-list">
+          <div><dt><span data-ko>수집하는 정보</span></dt><dd><span data-ko>문의 시 제공되는 이름, 이메일 주소, 연락처, 상담 내용 등</span></dd></div>
+          <div><dt><span data-ko>이용 목적</span></dt><dd><span data-ko>문의 대응, 판매 운영 관련 연락, 거래 내용 확인을 위해 이용합니다.</span></dd></div>
+          <div><dt><span data-ko>제3자 제공</span></dt><dd><span data-ko>법령에 따른 경우를 제외하고 본인 동의 없이 제3자에게 제공하지 않습니다.</span></dd></div>
+          <div><dt><span data-ko>관리</span></dt><dd><span data-ko>수집한 정보는 확인·연락에 필요한 범위에서 적절히 관리합니다.</span></dd></div>
+          <div><dt><span data-ko>문의</span></dt><dd><a href="mailto:cha7502@gmail.com">cha7502@gmail.com</a></dd></div>
+        </dl>
+      </div></div></details>
+</div>
+</main>
+<footer><div class="wrap foot"><small>© 2024-2026 ChaFactory. All rights reserved.</small><nav class="foot-links"><a href="https://www.instagram.com/chafactory.jp/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+
+            <a href="#legal"><span data-ko>특정상거래법 표기</span></a>
+            <a href="#privacy"><span data-ko>개인정보 처리방침</span></a>
+          
+<a class="up" href="#top" aria-label="맨 위로">↑</a>
+</nav></div></footer>
+
+
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0e2138a165041799d90f718e61f8838"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
