@@ -1,0 +1,97 @@
+name: Daily visits
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/daily-visits.yml]
+
+permissions:
+  contents: write
+concurrency:
+  group: chafactory-visit-total
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'chafactory/chafactory-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read Cloudflare Web Analytics for www.chafactory.jp since midnight in Japan
+        id: read
+        env:
+          ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {appendFileSync} from 'node:fs';
+          const account=process.env.ACCOUNT.trim(), token=process.env.TOKEN.trim();
+          if(!account || !token){
+            console.log('::notice::Waiting for CF_ACCOUNT_ID and CF_ANALYTICS_TOKEN. No data published.');
+            process.exit(0);
+          }
+          if(!/^[a-f0-9]{32}$/i.test(account)) throw Error('Check CF_ACCOUNT_ID.');
+          const now=Math.floor(Date.now()/1000)*1000, day=86400000, offset=9*3600000;
+          const midnight=Math.floor((now+offset)/day)*day-offset;
+          if(now===midnight) process.exit(0);
+          const iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+          const query=`query DailyVisits($account: String!, $since: Time!, $until: Time!) {
+            viewer {
+              accounts(filter: { accountTag: $account }) {
+                totals: rumPageloadEventsAdaptiveGroups(
+                  limit: 1
+                  filter: { datetime_geq: $since, datetime_lt: $until, requestHost: "www.chafactory.jp" }
+                ) { sum { visits } }
+              }
+            }
+          }`;
+          const variables={account,since:iso(midnight),until:iso(now)};
+          const response=await fetch('https://api.cloudflare.com/client/v4/graphql',{
+            method:'POST',redirect:'error',signal:AbortSignal.timeout(25000),
+            headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+            body:JSON.stringify({query,variables})
+          });
+          if(!response.ok) throw Error('Cloudflare HTTP '+response.status);
+          const {data,errors}=await response.json();
+          const accounts=data?.viewer?.accounts;
+          if(errors?.length || accounts?.length!==1 || !Array.isArray(accounts[0]?.totals))
+            throw Error('Cloudflare query failed. Check account, Analytics Read permissions and Web Analytics.');
+          const rows=accounts[0].totals;
+          if(!rows.length){
+            console.log('::notice::No events returned for this date and hostname. No total published.');
+            process.exit(0);
+          }
+          const visits=rows[0]?.sum?.visits;
+          if(!Number.isSafeInteger(visits) || visits<0) throw Error('Invalid visit count.');
+          appendFileSync(process.env.GITHUB_OUTPUT,'total='+JSON.stringify({asOf:iso(now),visits})+'\n');
+          JS
+      - name: Publish only the timestamp and number on the site-visits branch
+        if: steps.read.outputs.total != ''
+        env:
+          TOTAL: ${{ steps.read.outputs.total }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          const {asOf,visits}=JSON.parse(process.env.TOTAL);
+          const path='https://api.github.com/repos/chafactory/chafactory-site/contents/today.json', branch='site-visits';
+          async function request(url,opts={}){
+            const response=await fetch(url,{
+              ...opts,redirect:'error',signal:AbortSignal.timeout(20000),
+              headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'}
+            });
+            if(!response.ok) throw Error('Could not update visit feed. GitHub HTTP '+response.status);
+            return response.json();
+          }
+          const current=await request(path+'?ref='+branch);
+          const last=JSON.parse(Buffer.from(current.content,'base64').toString('utf8'));
+          const stamp=Date.parse(asOf), previous=Date.parse(last.asOf);
+          const localDay=t=>Math.floor((t+9*3600000)/86400000);
+          if(stamp<=previous || localDay(stamp)!==localDay(Date.now())) process.exit(0);
+          if(last.visits===visits && localDay(stamp)===localDay(previous) && stamp-previous<40*60000) process.exit(0);
+          const content=Buffer.from(JSON.stringify({asOf,visits})+'\n').toString('base64');
+          await request(path,{method:'PUT',body:JSON.stringify({
+            branch,sha:current.sha,content,message:'Refresh www.chafactory.jp daily visit total'
+          })});
+          JS
