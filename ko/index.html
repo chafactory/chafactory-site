@@ -74,13 +74,22 @@
 .hp-caption{margin:8px 0 0;color:#465367;font-size:.83rem;line-height:1.5;display:flex;gap:10px;justify-content:space-between}
 .hp-caption span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:780px){.home-profile{padding:42px 0 49px}.hp-grid{grid-template-columns:minmax(0,1fr);gap:22px}.hp-copy .section-title{font-size:clamp(1.62rem,6.5vw,2.3rem)}}
+.hp-copy .hp-brand-name{margin:0 0 .32em;font-size:clamp(1.3rem,2.3vw,2.1rem);line-height:1.38;overflow-wrap:anywhere}
+.hp-lead{margin-bottom:13px;color:#765130;font-weight:700;line-height:1.55}
+.hp-details{margin-top:clamp(24px,4vw,46px);padding-top:clamp(18px,3vw,32px);border-top:1px solid #d6d3cb}
+.hp-details h3{font-size:clamp(1.12rem,1.7vw,1.5rem);margin:0 0 13px}
+.hp-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.hp-detail-grid article{padding:15px 17px;background:#faf9f6;border-left:2px solid #b5926c;min-width:0}
+.hp-detail-grid h4{font-size:1rem;margin:0 0 6px;line-height:1.45}
+.hp-detail-grid p{margin:0;color:#3e4c5d;line-height:1.75}
+@media(max-width:780px){.hp-detail-grid{grid-template-columns:1fr}}
 </style></head>
 <body id="top"><header><div class="mast">
 <a class="brand" href="#top"><img width="472" height="218" src="/assets/chafactory-logo.png" alt="ChaFactory"></a>
-<nav class="links"><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#channels">판매처</a><a data-ko href="#brand-profile">회사·브랜드 소개</a></nav>
+<nav class="links"><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#channels">판매처</a><a data-ko href="#brand-profile">취급 브랜드 소개</a></nav>
 <div class="end"><div class="language"><a data-lang="ko" lang="ko" hreflang="ko" href="/ko/" aria-label="한국어" aria-current="page">KR</a><span aria-hidden="true">/</span><a data-lang="ja" lang="ja" hreflang="ja" href="/ja/" aria-label="日本語">JP</a></div><a data-ko class="contact-link" href="#partnership">제휴 문의</a></div>
 <button type="button" class="hamburger" aria-label="메뉴" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
-</div><nav class="drawer" id="mobile-nav" hidden><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#channels">판매처</a><a data-ko href="#brand-profile">회사·브랜드 소개</a><a data-ko class="" href="#partnership">제휴 문의</a></nav></header>
+</div><nav class="drawer" id="mobile-nav" hidden><a data-ko class="" href="#business">사업 소개</a><a data-ko class="" href="#sales">일본 판매 운영</a><a data-ko class="" href="#channels">판매처</a><a data-ko href="#brand-profile">취급 브랜드 소개</a><a data-ko class="" href="#partnership">제휴 문의</a></nav></header>
 <main>
 <section class="ocean"><img src="/assets/navy/sea-air-6754935040.webp" alt="바다를 항해하는 컨테이너선과 하늘을 나는 항공기" fetchpriority="high" width="2060" height="763">
 <div class="ocean-copy"><div class="jk">KOREA <svg viewBox="0 0 38 19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h35l-5-5M37 13H2l5 5"></path></svg> JAPAN <span class="region">한일 무역</span></div>
@@ -102,14 +111,11 @@
 <section id="brand-profile" class="home-profile" aria-labelledby="home-profile-title">
 <span id="about" aria-hidden="true"></span><div class="wrap hp-grid">
   <div class="hp-copy">
-    <div class="kicker" lang="en">COMPANY &amp; BRAND</div>
-    <h2 id="home-profile-title" class="section-title">회사·브랜드 소개</h2>
-    <p class="hp-intro">대역전 프로덕션이 바이크 파츠를 설계하고, ChaFactory가 일본에서 판매와 고객 응대를 맡습니다.</p>
-    <div class="hp-roles">
-      <article class="hp-role"><h3>ChaFactory</h3><p>후쿠오카를 거점으로 한일 온라인 판매를 운영합니다. 대역전 제품의 일본어 문의에 답하고, 필요한 경우 브랜드 측과 차종·연식별 장착 가능 여부를 확인합니다.</p></article>
-      <article class="hp-role"><h3>대역전 프로덕션</h3><p>바이크용 티타늄 파츠를 기획·설계하는 한국 브랜드입니다. 커브 같은 소배기량부터 대배기량 모델까지, 다양한 차종에 맞춰 액슬·볼트·컬러 등을 선보입니다.</p></article>
-    </div>
-    <div class="hp-actions"><a class="hp-shop" href="https://chafactory.net/">온라인 스토어 ↗</a><a href="/ko/brand/">브랜드 자세히 보기 →</a></div>
+    <div class="kicker" lang="en">FEATURED BRAND</div>
+    <h2 id="home-profile-title" class="section-title">취급 브랜드 소개</h2>
+    <h3 class="hp-brand-name">대역전 프로덕션</h3>
+    <p class="hp-lead">소배기량부터 대배기량까지, 차종에 맞춰 설계하는 티타늄 파츠.</p>
+    <p class="hp-intro">대역전 프로덕션은 한국에서 바이크용 티타늄 파츠를 기획·설계하는 브랜드입니다. 커브처럼 일상에서 타는 소배기량 바이크부터 대배기량 스포츠·네이키드 모델까지, 폭넓은 차종을 다룹니다.</p>
   </div>
   <div class="hp-gallery" role="region" aria-label="HSR 큐슈 · 16번 바이크 장착 사진">
     <figure class="hp-stage">
@@ -121,6 +127,13 @@
       <button class="hp-arrow hp-next" type="button" aria-label="다음 사진">›</button>
     </div>
     <p class="hp-caption"><span>HSR 큐슈 · 16번 바이크 장착 사진</span><span class="hp-count" aria-live="polite">1 / 11</span></p>
+  </div>
+</div>
+<div class="wrap hp-details">
+  <h3>대역전 파츠와 차팩토리</h3>
+  <div class="hp-detail-grid">
+    <article><h4>어떤 부품을 만드나요?</h4><p>액슬 샤프트, 볼트, 휠 컬러, 브레이크 패드 핀처럼 바이크의 여러 곳에 쓰이는 부품을 다룹니다. 제품마다 맞는 차종과 연식이 다르므로, 같은 모델이라도 장착 위치와 규격을 함께 확인하는 게 중요합니다.</p></article>
+    <article><h4>차팩토리는 어떤 역할을 하나요?</h4><p>후쿠오카를 거점으로 대역전 제품의 일본 판매를 운영합니다. 차종과 연식에 관한 일본어 문의에 답하고, 판단이 필요한 경우 대역전 측과 규격을 대조합니다. 주문 안내와 구매 후 문의도 차팩토리가 맡습니다.</p></article>
   </div>
 </div>
 </section>
