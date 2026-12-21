@@ -1,11 +1,14 @@
 name: Daily visits
 on:
   schedule:
-    - cron: '4,19,34,49 * * * *'
+    # One publication per quarter hour. Extra opportunities if GitHub delays a run.
+    - cron: '2,17,32,47 * * * *'
+    - cron: '7,22,37,52 * * * *'
+    - cron: '12,27,42,57 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/daily-visits.yml]
+    paths: [.github/workflows/daily-visits.yml, index.html, ja/index.html, ko/index.html]
 
 permissions:
   contents: write
@@ -19,7 +22,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - name: Check whether the current 15-minute interval was already published
+        id: interval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import {appendFileSync} from 'node:fs';
+          const url='https://api.github.com/repos/chafactory/chafactory-site/contents/today.json?ref=site-visits';
+          const response=await fetch(url,{
+            redirect:'error',signal:AbortSignal.timeout(15000),
+            headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}
+          });
+          if(!response.ok) throw Error('Could not read visits. GitHub HTTP '+response.status);
+          const {content}=await response.json();
+          const last=JSON.parse(Buffer.from(content,'base64').toString('utf8'));
+          const quarter=t=>Math.floor(t/900000);
+          const stamp=Date.parse(last.asOf);
+          const due=process.env.GITHUB_EVENT_NAME==='workflow_dispatch' ||
+            !Number.isFinite(stamp) || quarter(stamp)<quarter(Date.now());
+          appendFileSync(process.env.GITHUB_OUTPUT,'due='+due+'\n');
+          console.log(due?'Visit count due.':'This interval already has a count.');
+          JS
       - name: Read Cloudflare Web Analytics for www.chafactory.jp since midnight in Japan
+        if: steps.interval.outputs.due == 'true'
         id: read
         env:
           ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
@@ -48,11 +74,23 @@ jobs:
             }
           }`;
           const variables={account,since:iso(midnight),until:iso(now)};
-          const response=await fetch('https://api.cloudflare.com/client/v4/graphql',{
-            method:'POST',redirect:'error',signal:AbortSignal.timeout(25000),
-            headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-            body:JSON.stringify({query,variables})
-          });
+          async function readAnalytics(){
+            for(let attempt=0;attempt<3;attempt++){
+              let response;
+              try{
+                response=await fetch('https://api.cloudflare.com/client/v4/graphql',{
+                  method:'POST',redirect:'error',signal:AbortSignal.timeout(18000),
+                  headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+                  body:JSON.stringify({query,variables})
+                });
+              }catch{
+                if(attempt===2)throw Error('Cloudflare connection failed.');
+              }
+              if(response && (response.status<500 || attempt===2))return response;
+              await new Promise(resolve=>setTimeout(resolve,3000*(attempt+1)));
+            }
+          }
+          const response=await readAnalytics();
           if(!response.ok) throw Error('Cloudflare HTTP '+response.status);
           const {data,errors}=await response.json();
           const accounts=data?.viewer?.accounts;
@@ -89,7 +127,7 @@ jobs:
           const stamp=Date.parse(asOf), previous=Date.parse(last.asOf);
           const localDay=t=>Math.floor((t+9*3600000)/86400000);
           if(stamp<=previous || localDay(stamp)!==localDay(Date.now())) process.exit(0);
-          if(last.visits===visits && localDay(stamp)===localDay(previous) && stamp-previous<10*60000) process.exit(0);
+          if(process.env.GITHUB_EVENT_NAME!=='workflow_dispatch' && Math.floor(stamp/900000)===Math.floor(previous/900000)) process.exit(0);
           const content=Buffer.from(JSON.stringify({asOf,visits})+'\n').toString('base64');
           await request(path,{method:'PUT',body:JSON.stringify({
             branch,sha:current.sha,content,message:'Refresh www.chafactory.jp daily visit total'
