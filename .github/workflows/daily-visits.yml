@@ -1,14 +1,7 @@
-name: Daily visits
+name: Daily visits (manual backup)
+# Cloudflare now updates the live total. This only writes the former backup feed.
 on:
-  schedule:
-    # One publication per quarter hour. Extra opportunities if GitHub delays a run.
-    - cron: '2,17,32,47 * * * *'
-    - cron: '7,22,37,52 * * * *'
-    - cron: '12,27,42,57 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [.github/workflows/daily-visits.yml, index.html, ja/index.html, ko/index.html]
 
 permissions:
   contents: write

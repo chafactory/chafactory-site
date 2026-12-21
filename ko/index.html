@@ -637,7 +637,7 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
  const box=document.querySelector('.visit-daily'),number=box.querySelector('b');
  const total=number.parentElement,info=box.querySelector('.visit-status');
  const lang=document.documentElement.lang,ko=lang==='ko',waiting=info.textContent;
- const day=86400000,offset=9*3600000,refresh=15*60000,retry=2*60000;
+ const day=86400000,offset=9*3600000,refresh=15*60000,retry=60000;
  const start=t=>Math.floor((t+offset)/day)*day-offset;
  let visible=false,busy=false,next=0,lastStamp=0,timer;
  function check(){
@@ -658,8 +658,9 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
    let delay=retry;
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),7000);
    try{
-     const feed='https://raw.githubusercontent.com/chafactory/chafactory-site/site-visits/today.json';
-     const response=await fetch(feed+'?v='+Math.floor(Date.now()/retry),{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-cache'});
+     const feed='https://chafactory-jp-visits.cha7502.workers.dev/today.json';
+     const response=await fetch(feed,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
+     if(response.status===204){if(!lastStamp)info.textContent=waiting;return}
      if(!response.ok)throw Error();
      const {asOf,visits}=await response.json();
      const stamp=typeof asOf==='string'?Date.parse(asOf):NaN,now=Date.now();
@@ -675,7 +676,7 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
      const clock=new Date(stamp+offset).toISOString().slice(11,16);
      info.textContent=clock+(ko?' 기준':'時点');
      // Recheck near the next expected publication, even when this page opened late.
-     const expected=(Math.floor(stamp/refresh)+1)*refresh+150000;
+     const expected=(Math.floor(stamp/refresh)+1)*refresh+75000;
      delay=Math.min(refresh,Math.max(retry,expected-now));
    }catch{
      if(!lastStamp)info.textContent=ko?'집계 확인 중':'集計を確認中';
