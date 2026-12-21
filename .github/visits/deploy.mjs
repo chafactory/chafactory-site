@@ -38,28 +38,28 @@ async function main() {
   if (!ns) ns = await request('Create visits KV', '/storage/kv/namespaces', 'POST',JSON.stringify({title:kvTitle}));
   if (!/^[a-f0-9]{32}$/i.test(ns?.id || '')) throw Error('Missing visits KV binding.');
   async function install(key) {
-  const form = new FormData();
-  const metadata = {
-    main_module:'worker.mjs', compatibility_date:'2025-09-01',
-    tags:['chafactory-visit-counter'],
-    bindings:[
-      {type:'kv_namespace',name:'TOTALS',namespace_id:ns.id},
-      {type:'secret_text',name:'CF_ACCOUNT_ID',text:account},
-      {type:'secret_text',name:'CF_ANALYTICS_TOKEN',text:analytics}
-    ]
-  };
-  if (key) {
-    metadata.main_module='install-test.mjs';
-    metadata.bindings.push({type:'secret_text',name:'TEST_KEY',text:key},{type:'plain_text',name:'TEST_EXPIRY',text:String(Date.now()+120000)});
-    const test = await readFile(new URL('install-test.mjs',import.meta.url));
-    form.set('install-test.mjs',new Blob([test],{type:'application/javascript+module'}),'install-test.mjs');
-  }
-  form.set('metadata',new Blob([JSON.stringify(metadata)],{type:'application/json'}),'metadata.json');
-  for(const file of ['worker.mjs','measure.mjs']) {
-    const code = await readFile(new URL(file,import.meta.url));
-    form.set(file,new Blob([code],{type:'application/javascript+module'}),file);
-  }
-  await request('Install visits Worker',route,'PUT',form,null);
+    const form = new FormData();
+    const metadata = {
+      main_module:'worker.mjs', compatibility_date:'2025-09-01',
+      tags:['chafactory-visit-counter'],
+      bindings:[
+        {type:'kv_namespace',name:'TOTALS',namespace_id:ns.id},
+        {type:'secret_text',name:'CF_ACCOUNT_ID',text:account},
+        {type:'secret_text',name:'CF_ANALYTICS_TOKEN',text:analytics}
+      ]
+    };
+    if (key) {
+      metadata.main_module='install-test.mjs';
+      metadata.bindings.push({type:'secret_text',name:'TEST_KEY',text:key},{type:'plain_text',name:'TEST_EXPIRY',text:String(Date.now()+120000)});
+      const test = await readFile(new URL('install-test.mjs',import.meta.url));
+      form.set('install-test.mjs',new Blob([test],{type:'application/javascript+module'}),'install-test.mjs');
+    }
+    form.set('metadata',new Blob([JSON.stringify(metadata)],{type:'application/json'}),'metadata.json');
+    for(const file of ['worker.mjs','measure.mjs']) {
+      const code = await readFile(new URL(file,import.meta.url));
+      form.set(file,new Blob([code],{type:'application/javascript+module'}),file);
+    }
+    await request('Install visits Worker',route,'PUT',form,null);
   }
   const address='https://'+worker+'.'+subdomain+'.workers.dev';
   let result = 'no-response';

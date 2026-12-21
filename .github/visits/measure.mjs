@@ -24,7 +24,9 @@ export async function measure(account, token, now = Date.now()) {
     let res;
     try {
       res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000),
+        // Older Worker runtimes reject redirect:'error' before the request is sent.
+        // Do not follow redirects. The response check below rejects all 3xx.
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(12000),
         headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'},
         body
       });
