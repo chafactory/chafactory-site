@@ -1,0 +1,26 @@
+name: Deploy Cloudflare visit counter
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/deploy-visits.yml, '.github/visits/**']
+permissions:
+  contents: read
+concurrency:
+  group: chafactory-deploy-visits
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'chafactory/chafactory-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install and verify Cloudflare visit counter
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_WORKERS_DEPLOY_TOKEN: ${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+        run: node .github/visits/deploy.mjs
