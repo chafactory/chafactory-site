@@ -89,7 +89,7 @@ jobs:
           const stamp=Date.parse(asOf), previous=Date.parse(last.asOf);
           const localDay=t=>Math.floor((t+9*3600000)/86400000);
           if(stamp<=previous || localDay(stamp)!==localDay(Date.now())) process.exit(0);
-          if(last.visits===visits && localDay(stamp)===localDay(previous) && stamp-previous<40*60000) process.exit(0);
+          if(last.visits===visits && localDay(stamp)===localDay(previous) && stamp-previous<10*60000) process.exit(0);
           const content=Buffer.from(JSON.stringify({asOf,visits})+'\n').toString('base64');
           await request(path,{method:'PUT',body:JSON.stringify({
             branch,sha:current.sha,content,message:'Refresh www.chafactory.jp daily visit total'
