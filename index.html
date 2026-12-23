@@ -667,7 +667,7 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
        const old=document.createElement('img');old.className='hp-fade-old';
        old.alt='';old.setAttribute('aria-hidden','true');old.src=big.currentSrc||big.src;
        big.parentElement.append(old);fadingPhoto=old;
-       const effect=old.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-in-out',fill:'forwards'});
+       const effect=old.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-in-out',fill:'forwards'});
        effect.onfinish=()=>{old.remove();if(fadingPhoto===old)fadingPhoto=null;};
      }
      big.src=p.src;big.alt=p.caption;
