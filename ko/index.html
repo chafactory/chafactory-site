@@ -323,7 +323,7 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
   </div>
   <div class="hp-showcase">
     <section class="hp-gallery hp-inline-album" aria-labelledby="hp-album-title">
-<div class="hp-inline-head"><h3 id="hp-album-title">서킷 주행과 파츠 장착 사례</h3></div>
+<div class="hp-inline-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h3 id="hp-album-title">서킷 주행과 파츠 장착 사례</h3><button type="button" class="hp-auto-toggle" aria-label="자동 재생 일시정지" title="자동 재생 일시정지" aria-pressed="true" style="flex:0 0 auto;min-width:35px;min-height:33px;border:1px solid #bfb6a9;background:#fff;color:#14243b;border-radius:4px;cursor:pointer;font:inherit;line-height:1">Ⅱ</button></div>
 <img class="hp-current-photo" src="/assets/brand/kr-track-15.jpg" width="1200" height="800" alt="코너를 달리는 레이스 바이크" loading="lazy" decoding="async">
 <div class="hp-main-nav"><button type="button" class="hp-prev" aria-label="이전 사진">‹</button><output class="hp-photo-count" aria-live="polite"></output><button type="button" class="hp-next" aria-label="다음 사진">›</button></div>
 <div class="hp-filmstrip" role="group" aria-label="사진 썸네일"></div>
@@ -610,7 +610,28 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0e2138a165041799d90f718e61f8838"}'></script><!-- End Cloudflare Web Analytics -->
 <script data-home-profile>(() => {
  const g=document.querySelector('.hp-gallery'), list=g.querySelector('.hp-filmstrip'), big=g.querySelector('.hp-current-photo'), count=g.querySelector('.hp-photo-count'), photos=JSON.parse(g.querySelector('[data-hp-photos]').textContent);
- let index=0, start=null;
+ let index=0, start=null, timer=null, inView=false, hovered=false;
+ const toggle=g.querySelector('.hp-auto-toggle'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let playing=!reduce.matches;
+ function syncToggle(){
+   toggle.textContent=playing?'Ⅱ':'▶';
+   const label=playing?"자동 재생 일시정지":"자동 재생 시작";
+   toggle.setAttribute('aria-label',label);toggle.title=label;toggle.setAttribute('aria-pressed',String(playing));
+   count.setAttribute('aria-live',playing?'off':'polite');
+ }
+ function schedule(){
+   clearTimeout(timer);
+   if(playing&&inView&&!hovered&&!document.hidden&&!g.querySelector(':focus-visible'))timer=setTimeout(()=>show(index+1,false),5000);
+ }
+ toggle.onclick=()=>{playing=!playing;syncToggle();schedule();};
+ const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;schedule();},{threshold:.15});
+ observer.observe(big);
+ g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule();}});
+ g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule();}});
+ g.addEventListener('focusin',schedule);g.addEventListener('focusout',()=>setTimeout(schedule,0));
+ document.addEventListener('visibilitychange',schedule);
+ reduce.addEventListener('change',e=>{if(e.matches)playing=false;syncToggle();schedule();});
+ syncToggle();
  const buttons=photos.map((p,i)=>{const b=document.createElement('button'), im=new Image();b.type='button';b.className='hp-film-thumb';b.setAttribute('aria-label',(i+1)+' · '+p.caption);im.alt='';im.loading='lazy';im.decoding='async';im.width=192;im.height=128;im.onerror=()=>{im.onerror=null;im.src=p.src};im.src='/assets/brand/thumbs-v1/'+p.src.slice(p.src.lastIndexOf('/')+1).replace(/\.jpg$/,'.webp');b.append(im);b.onclick=()=>show(i,false);list.append(b);return b;});
  function show(i,focus,instant){
    const n=photos.length,wentAround=i<0||i>=n;
@@ -621,6 +642,7 @@ html[lang=ja] #channels .copy strong{font-size:clamp(14px,1.11vw,21px)}
    const target=b.offsetLeft-list.offsetLeft-(list.clientWidth-b.offsetWidth)/2;
    list.scrollTo({left:Math.max(0,Math.min(list.scrollWidth-list.clientWidth,target)),behavior:instant||wentAround||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
    if(focus)b.focus({preventScroll:true});
+   schedule();
  }
  g.querySelector('.hp-prev').onclick=()=>show(index-1,false);
  g.querySelector('.hp-next').onclick=()=>show(index+1,false);
