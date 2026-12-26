@@ -1,0 +1,82 @@
+/* Shop and fitment links in the brand profile */
+#brand-profile .hp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+#brand-profile .hp-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 44px;
+  padding: .7em 1em;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: white;
+  font-size: clamp(14px,1vw,16px);
+  font-weight: 650;
+  text-decoration: none;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color .16s, color .16s;
+}
+#brand-profile .hp-action::after, #brand-profile .hp-part-link::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: .46em;
+  height: .46em;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin-inline-end: .15em;
+}
+#brand-profile .hp-action::after { color: #f2cf9e }
+#brand-profile .hp-secondary { background: transparent; color: var(--ink) }
+#brand-profile .hp-secondary::after { color: #865329 }
+#brand-profile .hp-action:is(:hover,:focus-visible) { background: var(--link); color: white }
+#brand-profile .hp-action:is(:hover,:focus-visible)::after { color: #f2cf9e }
+#brand-profile .hp-fitment { margin-top: 12px }
+#brand-profile .hp-photo-note {
+  margin: 9px 0 0;
+  color: #555d68;
+  font-size: clamp(12px,1vw,14px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+#brand-profile .hp-part-link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  min-height: 40px;
+  gap: .55em;
+  padding: .35em .2em .28em 0;
+  color: var(--link);
+  font-size: .94em;
+  line-height: 1.55;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #b5926c;
+  overflow-wrap: anywhere;
+}
+#brand-profile .hp-part-link::after { color: #865329 }
+#brand-profile .hp-part-link:is(:hover,:focus-visible) { color: #765130; text-decoration-color: currentColor }
+#brand-profile .hp-part-link bdi { white-space: nowrap }
+#brand-profile a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#brand-profile .hp-copy { container: brand-text / inline-size }
+@container brand-text (max-width: 440px) {
+  #brand-profile .hp-actions { gap: 8px }
+  #brand-profile .hp-actions .hp-action { width: 100% }
+}
+@media (max-width: 780px) {
+  #brand-profile .hp-part-link { min-height: 44px }
+  #brand-profile .hp-fitment { width: 100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  #brand-profile .hp-action { transition: none }
+}
